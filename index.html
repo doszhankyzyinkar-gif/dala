@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgTech — ақылды егіншілік</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+</head>
+<body>
+<main>
+<div class="hero">
+<canvas id="hero" width="1400" height="640"></canvas>
+<div class="wrap">
+<h1><b>AgTech:</b> ақылды ферма қолыңызда</h1>
+<p>Егістің ылғалы, қорадағы малдың саны, трактордың жүрісі — бәрі бір экранда. Дронмен жоғарыдан қарап, сенсордан нақты сан алыңыз.</p>
+<div class="row"><a class="btn" href="drone.html">Дронмен қарау</a><a class="btn line" href="sensors.html">Сенсорлар картасы</a></div>
+</div>
+<div class="hero-r"><a class="vc" href="drone.html"><canvas id="vc" width="460" height="340"></canvas><span class="play">▶</span></a>
+<div class="glass"><b>Болжам моделі жұмыста</b>Сенсор мен ауа райы деректері бойынша келесі айдың өнімі есептеледі.</div></div>
+</div>
+<div class="strip"><div class="wrap">
+<div>Суару уақытын сенсор айтады<small>Су шығыны орта есеппен үштен бірге азаяды</small></div>
+<div>1 200 гектар бақылауда<small>Алматы мен Жетісу өңіріндегі 14 шаруашылық</small></div>
+<div>Құрал-жабдық 24/7 байланыста<small>Ауа райы, су қоры, мал белгілері</small></div>
+</div></div>
+<section><div class="wrap">
+<span class="tag">Не істей аламыз</span>
+<h2>Фермерге нақты көмек беретін төрт құрал</h2>
+<div class="cards">
+<a class="card" href="drone.html"><div class="ico" id="i1"></div><h3>Дрон және камералар</h3><p>Егістің үстінен ұшып, NDVI арқылы әлсіз жерді табыңыз. Қора мен жайылымды камерадан көріңіз.</p></a>
+<a class="card y" href="sensors.html"><div class="ico" id="i2"></div><h3>IoT сенсорлар картасы</h3><p>Топырақ ылғалы, температура, су қоймасының деңгейі — карта үстінде нүкте-нүктемен.</p></a>
+<a class="card w" href="farm.html"><div class="ico" id="i3"></div><h3>Егіс және суару күнтізбесі</h3><p>Қашан себу, қашан суару, қашан тыңайтқыш салу — бәрі күнтізбеде.</p></a>
+<a class="card" href="farm.html#mal"><div class="ico" id="i4"></div><h3>Мал есебі</h3><p>Әр малдың белгісі, салмағы, жағдайы. Қорадағы санды қолмен санап жүрудің қажеті жоқ.</p></a>
+</div></div></section>
+<section><div class="wrap"><span class="tag">Көзбен көріңіз</span>
+<h2>Дала мен ферманың нақты бейнесі: алқап, жайылым, су көзі</h2>
+<div class="mosaic">
+<div class="tile t1"><canvas id="g1" width="600" height="500"></canvas><p>Су қоймасы мен суару арналары</p></div>
+<div class="tile t2"><canvas id="g2" width="900" height="300"></canvas><p>Егістік алқаптардың дрондан көрінісі</p></div>
+<div class="tile"><canvas id="g3" width="500" height="300"></canvas><p>Жайылымдағы табын</p></div>
+<div class="tile"><canvas id="g4" width="500" height="300"></canvas><p>Трактор алқапта жұмыс істеп жатыр</p></div>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="row" style="justify-content:space-between;align-items:end;margin-bottom:30px"><h2 style="margin:0">Жүйенің <span style="color:#8a948c">нәтижелері</span></h2><p style="max-width:420px;color:var(--m)">Көрсеткіштер оқу жобасындағы үлгі шаруашылықтың деректері бойынша есептелген.</p></div>
+<div class="impact"><div><b data-c="1240">1 240</b><span>бас мал есепте</span></div><div><b data-c="1200" data-s=" га">1 200 га</b><span>бақыланатын жер</span></div><div><b data-c="32" data-s="%">32%</b><span>суды үнемдеу</span></div><div><b data-c="6" data-s="%">6%</b><span>болжамды өнім өсімі</span></div></div></div></section>
+<section style="background:var(--c)"><div class="wrap split"><div><span class="tag">AI болжам</span><h2>Өнімділікті алдын ала болжау</h2><p style="color:var(--m);margin-bottom:20px">Топырақ ылғалы мен маусымдық деректер бойынша әр алқаптың өнімі есептеледі. Малдың сүт өнімінің болжамын «Мал шаруашылығы» бетінен көресіз.</p><a class="btn dark" href="mal.html">Мал бетіне өту</a></div>
+<div class="panel bars" id="bars"></div></div></section>
+<section style="background:var(--c)"><div class="wrap split">
+<div class="pic"><canvas id="pic" width="800" height="600"></canvas></div>
+<div><span class="tag">Біз туралы</span>
+<h2>Жобаны фермерлермен бірге жасадық</h2>
+<p style="color:var(--m);margin-bottom:14px">Бастапқыда мақсат қарапайым болды: сулайтын жерді көзбен болжамай, санға қарап шешу. Кейін сенсорға дрон мен камера қосылды, соңында мал есебі мен күнтізбе пайда болды.</p>
+<p style="color:var(--m);margin-bottom:22px">Бұл — оқу жобасы, бірақ барлық деректер нақты шаруашылықтың құрылымына негізделіп сызылған.</p>
+<a class="btn dark" href="sensors.html">Картаны ашу</a></div>
+</div></section>
+<section><div class="wrap"><span class="tag">Қалай жұмыс істейді</span><h2>Алқаптан экранға дейінгі төрт қадам</h2>
+<div class="steps"><div class="step"><i>01</i><h3>Сенсор орнату</h3><p>Алқапқа ылғал, температура және pH датчиктері қойылады, малға GPS белгі тағылады.</p></div>
+<div class="step"><i>02</i><h3>Деректер жиналады</h3><p>Құрылғылар мәліметті серверге жібереді, карта бірнеше секунд сайын жаңарады.</p></div>
+<div class="step"><i>03</i><h3>Болжам есептеледі</h3><p>Алқаптың өнімі мен сүт көлемі маусымдық деректер бойынша алдын ала есептеледі.</p></div>
+<div class="step"><i>04</i><h3>Суару автоматтанады</h3><p>Ылғал нормадан төмен түссе, жүйе суаруды қосуды ұсынады, шешімді фермер бекітеді.</p></div></div></div></section>
+<section style="background:var(--c)"><div class="wrap split"><div><span class="tag">Жиі қойылатын сұрақтар</span><h2>Білгіңіз келетін нәрселер</h2>
+<details><summary>Сенсорлар қанша уақыт жұмыс істейді?</summary><p>Күн батареясы бар құрылғылар бір зарядпен бірнеше апта жұмыс істейді. Жобада деректер үлгі ретінде көрсетілген.</p></details>
+<details><summary>Интернет жоқ жерде қалай?</summary><p>Сайт деректі браузерге сақтап қояды, байланыс қалпына келгенде серверге жіберіледі.</p></details>
+<details><summary>Мал есебін қалай жүргіземін?</summary><p>«Күнтізбе» бетінде малды белгі нөмірімен тіркейсіз, ал «Мал» бетінде шығын мен өнімді көресіз.</p></details>
+<details><summary>Болжам қаншалықты дәл?</summary><p>Бұл маусымдық өсу моделі, нақты шешімге дейін агрономмен тексерген жөн.</p></details></div>
+<div class="panel"><h3 style="margin-bottom:6px">Бізге жазыңыз</h3><p style="color:var(--m);margin-bottom:14px;font-size:14px">Шаруашылығыңызға жүйе керек болса, байланысыңызды қалдырыңыз.</p>
+<form id="cf"><input id="cn" placeholder="Атыңыз" required><input id="cp" placeholder="Телефон не e-mail" required><select id="ct"><option>Егіншілік</option><option>Мал шаруашылығы</option><option>Екеуі де</option></select><button class="btn">Жіберу</button><p id="cm" style="color:#2e8b3d;font-size:14px"></p></form></div></div></section>
+<section class="dark-s"><div class="wrap">
+<span class="tag">Қазір далада</span>
+<h2>Бүгінгі көрсеткіштер</h2>
+<div class="nums">
+<div class="num"><b id="n1">—</b>топырақтың орташа ылғалы</div>
+<div class="num"><b id="n2">—</b>ауа температурасы</div>
+<div class="num"><b id="n3">—</b>су қоймасындағы қор</div>
+</div></div></section>
+</main>
+<script>
+function page(){
+$('#i1').innerHTML=ICON.drone;$('#i2').innerHTML=ICON.pin;$('#i3').innerHTML=ICON.cal;$('#i4').innerHTML=ICON.drop;
+const M=buildMap(7);
+loop($('#hero'),(g,t,w,h)=>view(g,M,w,h,600+t*10,330,1.5,t));
+loop($('#pic'),(g,t,w,h)=>view(g,M,w,h,1100,720,3.4,t));
+loop($('#vc'),(g,t,w,h)=>view(g,M,w,h,1000,200,4,t));
+[['g1',175,760,2.6],['g2',650,230,2.2],['g3',870,750,4],['g4',0,0,5]].forEach(([id,x,y,z])=>loop($('#'+id),(g,t,w,h)=>{const T=id=='g4'?tractor(M,t):{x,y};view(g,M,w,h,T.x,T.y,z,t)}));
+const B=[['Бидай',34],['Күнбағыс',22],['Жүгері',68],['Арпа',31]];
+const fb=()=>$('#bars').innerHTML='<h3 style="margin-bottom:16px">Күтілетін өнім, ц/га</h3>'+B.map(([n,v])=>{const m=(v+Math.random()*3).toFixed(1);return`<div>${n}: <b>${m}</b><i style="width:${m/75*100}%"></i></div>`}).join('');fb();
+$('#cf').onsubmit=async e=>{e.preventDefault();const L=await S.get('contacts')||[];L.push({n:$('#cn').value,p:$('#cp').value,t:$('#ct').value,d:Date.now()});S.set('contacts',L);e.target.reset();$('#cm').textContent='Рахмет, хабарласамыз!'};
+const f=()=>{$('#n1').textContent=(31+Math.random()*6).toFixed(0)+'%';$('#n2').textContent=(19+Math.random()*3).toFixed(1)+'°C';$('#n3').textContent=(72+Math.random()*3).toFixed(0)+'%'};
+f();setInterval(f,3000)}
+</script>
+</body>
+</html>

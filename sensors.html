@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IoT сенсорлар картасы — AgTech</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+</head>
+<body>
+<div class="page-t"><div class="wrap"><h1>IoT сенсорлар картасы</h1>
+<p>Әр нүкте — далада тұрған нақты құрылғы. Түсі жағдайды көрсетеді: жасыл — қалыпты, сары — назар аудару керек, қызыл — шұғыл әрекет.</p></div></div>
+<section style="padding:40px 0"><div class="wrap"><div class="grid2" style="margin-top:0">
+<div class="mapw" id="mw"><canvas id="m" width="1400" height="900"></canvas></div>
+<div class="panel" id="info"><h3>Сенсорды таңдаңыз</h3><p style="color:var(--m)">Картадағы нүктені басыңыз.</p></div>
+</div></div></section>
+<script>
+const SENS=[
+{id:'S1',n:'Бидай алқабы',k:'soil',p:0,fx:.12,fy:.15},{id:'S2',n:'Күнбағыс алқабы',k:'soil',p:1,fx:.37,fy:.15},
+{id:'S3',n:'Жүгері алқабы',k:'soil',p:2,fx:.62,fy:.16},{id:'S4',n:'Арпа алқабы',k:'soil',p:3,fx:.88,fy:.15},
+{id:'W1',n:'Метеостанция',k:'air',fx:.5,fy:.5},{id:'T1',n:'Су қоймасы',k:'water',fx:.12,fy:.82},
+{id:'G1',n:'Мал белгісі (GPS)',k:'gps',fx:.62,fy:.84},{id:'S5',n:'Картоп алқабы',k:'soil',p:5,fx:.37,fy:.49}];
+const val={};
+function read(s){const b=val[s.id]||(val[s.id]={m:20+Math.random()*30,t:18+Math.random()*4,w:72,c:14});
+ b.m=Math.max(8,Math.min(60,b.m+(Math.random()-.55)*2));b.t+=(Math.random()-.5)*.3;b.w+=(Math.random()-.55)*.4;return b}
+function state(s,b){if(s.k=='soil')return b.m<25?'bad':b.m<32?'warn':'ok';if(s.k=='water')return b.w<30?'bad':b.w<50?'warn':'ok';return'ok'}
+function page(){
+loop($('#m'),(g,t,w,h)=>view(g,M,w,h,MW/2,MH/2,1,t));
+window.M=window.M||buildMap(7);let sel=SENS[0];
+SENS.forEach(s=>{const b=document.createElement('button');b.className='pin';b.id='p'+s.id;b.textContent=s.id;b.style.left=s.fx*100+'%';b.style.top=s.fy*100+'%';b.onclick=()=>{sel=s;draw()};$('#mw').appendChild(b)});
+function draw(){SENS.forEach(s=>{const b=read(s),e=$('#p'+s.id);e.className='pin '+state(s,b)+(s==sel?' sel':'')});
+ const b=read(sel),stt=state(sel,b),T={ok:'Қалыпты',warn:'Назар аудару керек',bad:'Шұғыл әрекет'}[stt];
+ let rows=`<div class="kv">Құрылғы<b>${sel.id}</b></div><div class="kv">Күйі<b>${T}</b></div>`;
+ if(sel.k=='soil')rows+=`<div class="kv">Топырақ ылғалы<b>${b.m.toFixed(1)}%</b></div><div class="kv">Топырақ температурасы<b>${b.t.toFixed(1)}°C</b></div><div class="kv">pH<b>6.${(b.c%10).toFixed(0)}</b></div><button class="btn" style="margin-top:14px" id="irr">${(localStorage.irr||'')==sel.id?'Суаруды тоқтату':'Суаруды қосу'}</button>`;
+ if(sel.k=='air')rows+=`<div class="kv">Ауа температурасы<b>${b.t.toFixed(1)}°C</b></div><div class="kv">Жел<b>${(3+b.m/10).toFixed(1)} м/с</b></div><div class="kv">Ауа ылғалы<b>${(40+b.m/2).toFixed(0)}%</b></div>`;
+ if(sel.k=='water')rows+=`<div class="kv">Су деңгейі<b>${b.w.toFixed(0)}%</b></div><div class="kv">Сорғы<b>${b.w>50?'қосулы':'күту'}</b></div>`;
+ if(sel.k=='gps')rows+=`<div class="kv">Белгі тағылған мал<b>16 бас</b></div><div class="kv">Жайылым шекарасынан шыққан<b>0</b></div><div class="kv">Орташа белсенділік<b>қалыпты</b></div>`;
+ $('#info').innerHTML=`<h3>${sel.n}</h3>`+rows;const ir=$('#irr');if(ir)ir.onclick=()=>{localStorage.irr=localStorage.irr==sel.id?'':sel.id;S.set('irrigation',{field:localStorage.irr,at:Date.now()});draw()}}
+draw();setInterval(draw,3000)}
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Байланыс — AgTech</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+</head>
+<body>
+<div class="page-t"><div class="wrap"><h1>Байланыс</h1>
+<p>Шаруашылығыңызға жүйе қосқыңыз келсе немесе сұрағыңыз болса, жазыңыз. Жұмыс күндері бір тәулік ішінде жауап береміз.</p></div></div>
+<section style="padding:40px 0"><div class="wrap">
+<div class="grid2" style="margin-top:0;grid-template-columns:1fr 1.3fr">
+<div>
+<div class="panel" style="margin-bottom:14px"><div class="kv">Мекенжай<b style="font-size:15px;text-align:right">Алматы облысы, Талғар ауданы</b></div>
+<div class="kv">Телефон<b style="font-size:15px">+7 (727) 000-00-00</b></div>
+<div class="kv">E-mail<b style="font-size:15px">info@agtech.kz</b></div>
+<div class="kv">Жұмыс уақыты<b style="font-size:15px">Дс–Жм, 9:00–18:00</b></div>
+<div class="kv" style="border:0">Telegram<b style="font-size:15px">@agtech_kz</b></div></div>
+<div class="cv"><canvas id="mp" width="640" height="420"></canvas><div class="hud" style="top:auto;bottom:12px">AgTech · үлгі ферма</div></div>
+</div>
+<div class="panel"><h3 style="margin-bottom:14px">Хабарлама жіберу</h3>
+<form id="cf">
+<input id="cn" placeholder="Атыңыз" required>
+<input id="cp" placeholder="Телефон" required>
+<input id="ce" type="email" placeholder="E-mail (міндетті емес)">
+<select id="ct"><option>Егіншілік</option><option>Мал шаруашылығы</option><option>Суару жүйесі</option><option>Басқа сұрақ</option></select>
+<textarea id="cm" rows="5" placeholder="Сұрағыңыз не шаруашылығыңыз туралы қысқаша жазыңыз" required style="font:inherit;padding:10px 12px;border:1px solid #d9d3bd;border-radius:10px;resize:vertical"></textarea>
+<button class="btn">Жіберу</button>
+<p id="ok" style="color:#2e8b3d;font-weight:600"></p>
+</form></div>
+</div></div></section>
+<script>
+function page(){
+const M=buildMap(7);
+loop($('#mp'),(g,t,w,h)=>{view(g,M,w,h,1050,760,2.4,t);
+ g.fillStyle='#c8372d';g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(w/2,h/2-16,13,Math.PI,0);g.lineTo(w/2,h/2+8);g.closePath();g.fill();g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(w/2,h/2-18,5,0,7);g.fill()});
+$('#cf').onsubmit=async e=>{e.preventDefault();
+ const L=await S.get('contacts')||[];
+ L.push({n:$('#cn').value,p:$('#cp').value,e:$('#ce').value,t:$('#ct').value,m:$('#cm').value,d:Date.now()});
+ await S.set('contacts',L);e.target.reset();$('#ok').textContent='Рахмет! Хабарламаңыз қабылданды, жақын арада хабарласамыз.'}}
+</script>
+</body>
+</html>

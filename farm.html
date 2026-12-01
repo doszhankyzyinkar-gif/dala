@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Күнтізбе және мал есебі — AgTech</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+</head>
+<body>
+<div class="page-t"><div class="wrap"><h1>Егіс күнтізбесі және мал есебі</h1>
+<p>Жұмыстарды күнге жазып қойыңыз, малды белгі нөмірімен тіркеңіз. Деректер серверде (PHP + MySQL) сақталады.</p></div></div>
+<section style="padding:40px 0"><div class="wrap">
+<div class="grid2" style="margin-top:0">
+<div class="panel"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h3 id="mn"></h3><div class="row"><button class="btn dark" id="pv">◀</button><button class="btn dark" id="nx">▶</button></div></div><div class="cal" id="cal"></div></div>
+<div class="panel"><h3 style="margin-bottom:12px">Жаңа жұмыс</h3>
+<form id="f1"><input type="date" id="d" required><select id="ty"><option value="">Егіс</option><option value="s">Суару</option><option value="t">Тыңайтқыш</option><option value="j">Жинау</option></select><input id="nm" placeholder="Алқап не жұмыс (мысалы: Бидай, 2-учаске)" required><button class="btn">Қосу</button></form></div>
+</div>
+<h2 id="mal" style="margin-top:60px">Мал есебі</h2>
+<div class="grid2" style="margin-top:0">
+<div class="panel"><table><thead><tr><th>Белгі</th><th>Түрі</th><th>Салмағы, кг</th><th>Жағдайы</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="panel"><h3 style="margin-bottom:12px">Малды тіркеу</h3>
+<form id="f2"><input id="tg" placeholder="Белгі нөмірі" required><select id="sp"><option>Сиыр</option><option>Қой</option><option>Жылқы</option><option>Ешкі</option></select><input id="wt" type="number" min="1" placeholder="Салмағы, кг" required><select id="ss"><option value="">Сау</option><option value="b">Бақылауда</option><option value="e">Емделуде</option></select><button class="btn">Тіркеу</button></form>
+<p id="sum" style="margin-top:14px;color:var(--m)"></p></div>
+</div></div></section>
+<script>
+const EV={'':'Егіс',s:'Суару',t:'Тыңайтқыш',j:'Жинау'},ST={'':'Сау',b:'Бақылауда',e:'Емделуде'};
+async function page(){
+let ev=await S.get('events')||[{d:new Date().toISOString().slice(0,8)+'05',ty:'',nm:'Бидай, 1-учаске'},{d:new Date().toISOString().slice(0,8)+'12',ty:'s',nm:'Күнбағыс'}];
+let an=await S.get('animals')||[{tg:'KZ-1042',sp:'Сиыр',wt:480,ss:''},{tg:'KZ-1043',sp:'Сиыр',wt:455,ss:'b'},{tg:'KZ-2210',sp:'Қой',wt:62,ss:''}];
+let cur=new Date();cur.setDate(1);
+function cal(){const y=cur.getFullYear(),m=cur.getMonth();$('#mn').textContent=cur.toLocaleDateString('kk-KZ',{month:'long',year:'numeric'});
+ const first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+ let h=['Дс','Сс','Ср','Бс','Жм','Сб','Жк'].map(x=>`<div class="h">${x}</div>`).join('')+'<div style="background:none"></div>'.repeat(first);
+ for(let i=1;i<=days;i++){const k=`${y}-${pad(m+1)}-${pad(i)}`;h+=`<div>${i}${ev.map((e,n)=>e.d==k?`<span class="ev ${e.ty}" data-n="${n}" title="Өшіру үшін басыңыз">${EV[e.ty]}: ${e.nm}</span>`:'').join('')}</div>`}
+ $('#cal').innerHTML=h;$$('.ev').forEach(e=>e.onclick=()=>{ev.splice(+e.dataset.n,1);S.set('events',ev);cal()})}
+function tab(){$('#tb').innerHTML=an.map((a,i)=>`<tr><td>${a.tg}</td><td>${a.sp}</td><td>${a.wt}</td><td><span class="st ${a.ss}">${ST[a.ss]}</span></td><td><a href="#mal" data-i="${i}" class="del">өшіру</a></td></tr>`).join('');
+ $$('.del').forEach(a=>a.onclick=e=>{e.preventDefault();an.splice(+a.dataset.i,1);S.set('animals',an);tab()});
+ $('#sum').textContent=`Барлығы: ${an.length} бас, бақылауда не емделуде: ${an.filter(a=>a.ss).length}`}
+$('#pv').onclick=()=>{cur.setMonth(cur.getMonth()-1);cal()};$('#nx').onclick=()=>{cur.setMonth(cur.getMonth()+1);cal()};
+$('#f1').onsubmit=e=>{e.preventDefault();ev.push({d:$('#d').value,ty:$('#ty').value,nm:$('#nm').value});S.set('events',ev);e.target.reset();cal()};
+$('#f2').onsubmit=e=>{e.preventDefault();an.push({tg:$('#tg').value,sp:$('#sp').value,wt:+$('#wt').value,ss:$('#ss').value});S.set('animals',an);e.target.reset();tab()};
+cal();tab()}
+</script>
+</body>
+</html>

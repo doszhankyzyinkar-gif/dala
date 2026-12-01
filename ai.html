@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI кеңесші — AgTech</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+</head>
+<body>
+<div class="page-t"><div class="wrap"><h1>AI кеңесші</h1>
+<p>Суару, өнім болжамы, мал және ауа райы туралы сұраңыз. Кеңесші сенсорлардың ағымдағы көрсеткіштерін пайдаланады.</p></div></div>
+<section style="padding:40px 0"><div class="wrap"><div class="panel">
+<div class="chat" id="ch"></div>
+<div class="chips" id="cp"></div>
+<form id="f" style="grid-template-columns:1fr auto"><input id="q" placeholder="Сұрағыңызды жазыңыз..." autocomplete="off"><button class="btn">Жіберу</button></form>
+<p style="color:var(--m);font-size:12.5px;margin-top:10px">Кеңесші ереже мен үлгі деректерге негізделген, шешімді агрономмен тексеріңіз.</p>
+</div></div></section>
+<script>
+function page(){
+const F=['Бидай','Күнбағыс','Жүгері','Арпа'];
+const mo=()=>F.map(n=>[n,Math.round(22+Math.random()*20)]);
+function ans(q){q=q.toLowerCase();
+ if(/суар|ылғал|су /.test(q)){const m=mo(),dry=m.filter(x=>x[1]<30);
+  return dry.length?'Ылғалы төмен алқаптар: '+dry.map(x=>x[0]+' ('+x[1]+'%)').join(', ')+'.\nОсыларды бүгін кешке, ыстық түскенше суарған дұрыс.':'Барлық алқапта ылғал қалыпты ('+m.map(x=>x[0]+' '+x[1]+'%').join(', ')+'). Бүгін суару қажет емес.'}
+ if(/сүт|мал|сиыр|қой/.test(q))return'Сүт өнімі қазір айына шамамен 40 тонна, алдағы үш айда 6% өсім күтіледі. Малдың шығыны 0,3% шамасында, бұл қалыпты көрсеткіш. Толық график «Мал» бетінде.';
+ if(/өнім|болжам|өсім|түсім/.test(q)){return'Күтілетін өнім (ц/га): '+[['Бидай',34],['Күнбағыс',23],['Жүгері',70],['Арпа',31]].map(x=>x[0]+' '+(x[1]+Math.random()*3).toFixed(1)).join(', ')+'.'}
+ if(/ауа|жауын|температура|жел/.test(q))return'Қазір ауа температурасы шамамен '+(19+Math.random()*3).toFixed(1)+'°C, жел баяу. Жауын күтілмейді, сондықтан суару кестесін өзгертпейміз.';
+ if(/тыңайтқыш|себу|егіс|жинау/.test(q))return'Күнтізбеге жұмыс қосуға болады: «Күнтізбе» бетінде күнін, түрін және алқапты таңдаңыз. Ылғал мен температураны бірге қарап, себу уақытын таңдаған жөн.';
+ return'Мен суару, өнім болжамы, мал және ауа райы туралы айта аламын. Мысалы: «Бүгін суару керек пе?»'}
+const ch=$('#ch');const add=(t,c)=>{const d=document.createElement('div');d.className='msg '+c;d.textContent=t;ch.appendChild(d);ch.scrollTop=ch.scrollHeight};
+function send(t){if(!t.trim())return;add(t,'u');setTimeout(()=>add(ans(t),'a'),500)}
+add('Сәлем! Алқап, мал немесе болжам туралы сұраңыз.','a');
+$('#cp').innerHTML=['Бүгін суару керек пе?','Сүт өнімі қалай?','Өнім болжамы қандай?','Ауа райы қалай?'].map(x=>`<button type="button">${x}</button>`).join('');
+$$('#cp button').forEach(b=>b.onclick=()=>send(b.textContent));
+$('#f').onsubmit=e=>{e.preventDefault();send($('#q').value);$('#q').value=''}}
+</script>
+</body>
+</html>

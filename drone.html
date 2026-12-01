@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дрон және камералар — AgTech</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+</head>
+<body>
+<div class="page-t"><div class="wrap"><h1>Фермаға жоғарыдан қараңыз</h1>
+<p>Дронды көрсеткілермен басқарыңыз, биіктікті өзгертіңіз, NDVI режимін қосып әлсіз жерді табыңыз. Төменде қора мен егістегі камералар.</p></div></div>
+<section style="padding:40px 0"><div class="wrap">
+<div class="cv"><canvas id="d" width="1180" height="560"></canvas>
+<div class="hud" id="hud"></div><canvas id="mm" width="220" height="141" style="position:absolute;right:14px;bottom:14px;border:2px solid #fff;border-radius:10px;width:220px"></canvas></div>
+<div class="ctrl">
+<div class="pad"><span></span><button data-d="u">▲</button><span></span><button data-d="l">◀</button><button data-d="d">▼</button><button data-d="r">▶</button></div>
+<label style="min-width:200px">Биіктік<input id="alt" type="range" min="1" max="4" step=".1" value="1.6"></label>
+<button class="btn dark" id="nd">NDVI режимі</button>
+<button class="btn" id="hm">Базаға қайту</button>
+</div>
+<h2 style="margin-top:50px">Ферма камералары</h2>
+<div class="cams" id="cams"></div>
+<div class="ctrl"><button class="btn dark" id="night">Түнгі көру</button></div>
+</div></section>
+<script>
+function page(){
+const M=buildMap(7),st={x:500,y:330,v:{x:0,y:0},nd:false,bat:100,night:false};
+const cv=$('#d');
+$$('.pad button').forEach(b=>{const k=b.dataset.d,m={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[k];
+ b.onpointerdown=()=>st.v={x:m[0],y:m[1]};b.onpointerup=b.onpointerleave=()=>st.v={x:0,y:0}});
+addEventListener('keydown',e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m){st.v={x:m[0],y:m[1]};e.preventDefault()}});
+addEventListener('keyup',()=>st.v={x:0,y:0});
+$('#nd').onclick=()=>st.nd=!st.nd;$('#hm').onclick=()=>{st.x=500;st.y=330;st.bat=100};
+$('#night').onclick=()=>st.night=!st.night;
+loop(cv,(g,t,w,h)=>{const z=+$('#alt').value;st.x+=st.v.x*5/z;st.y+=st.v.y*5/z;st.x=Math.max(0,Math.min(MW,st.x));st.y=Math.max(0,Math.min(MH,st.y));
+ if(st.v.x||st.v.y)st.bat=Math.max(5,st.bat-.01);
+ view(g,M,w,h,st.x,st.y,z,t,{filter:st.nd?'hue-rotate(-60deg) saturate(2.2) contrast(1.1)':'none',noise:1});
+ g.fillStyle='#fff';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(w/2-18,h/2);g.lineTo(w/2+18,h/2);g.moveTo(w/2,h/2-18);g.lineTo(w/2,h/2+18);g.stroke();
+ const vw=MW/z,vh=vw*h/w,sx=Math.max(0,Math.min(MW-vw,st.x-vw/2)),sy=Math.max(0,Math.min(MH-vh,st.y-vh/2)),mg=$('#mm').getContext('2d');mg.drawImage(M.c,0,0,220,141);mg.strokeStyle='#f5c400';mg.lineWidth=2;mg.strokeRect(sx/MW*220,sy/MH*141,vw/MW*220,vh/MH*141);
+ g.fillStyle='#0005';g.beginPath();g.ellipse(w/2+30,h/2+40,34,12,0,0,7);g.fill();g.fillStyle='#15231a';g.fillRect(w/2-9,h/2-9,18,18);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{g.strokeStyle='#15231a';g.lineWidth=4;g.beginPath();g.moveTo(w/2,h/2);g.lineTo(w/2+a*22,h/2+b*22);g.stroke();const an=t*40;g.strokeStyle='#ffffffcc';g.lineWidth=2;g.beginPath();g.moveTo(w/2+a*22+Math.cos(an)*12,h/2+b*22+Math.sin(an)*12);g.lineTo(w/2+a*22-Math.cos(an)*12,h/2+b*22-Math.sin(an)*12);g.stroke()});
+ const alt=Math.round(z*40);
+ $('#hud').innerHTML=`<span class="rec">● REC</span> ${clock()}<br>Биіктік: ${alt} м · Батарея: ${st.bat.toFixed(0)}%<br>Координата: 43.${(2200+st.x).toFixed(0)}N 77.${(1800+st.y).toFixed(0)}E<br>Режим: ${st.nd?'NDVI (қызыл — әлсіз өсімдік)':'Түрлі-түсті'}`});
+const cams=[['ЖАЙЫЛЫМ-1',()=>({x:1000,y:780,z:4}),'Жайылым'],['ҚОРА',()=>({x:1200,y:800,z:4.6}),'Қора ауласы'],['ТРАКТОР',t=>({...tractor(M,t),z:5}),'Трактор'],['СУАРУ ТЕРЕҢІ',()=>({x:240,y:150,z:3}),'Бидай алқабы']];
+$('#cams').innerHTML=cams.map((c,i)=>`<div class="cam"><canvas id="c${i}" width="560" height="320"></canvas><span id="s${i}"></span></div>`).join('');
+cams.forEach((c,i)=>loop($('#c'+i),(g,t,w,h)=>{const v=c[1](t);view(g,M,w,h,v.x,v.y,v.z,t,{filter:st.night?'grayscale(1) brightness(.7) contrast(1.4)':'none',noise:1});
+ $('#s'+i).textContent='CAM'+(i+1)+' · '+c[0]+' · '+clock()}));
+}
+</script>
+</body>
+</html>
